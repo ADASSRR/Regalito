@@ -1,0 +1,1393 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Navidad para ti 💗</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nuestra Navidad">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #071a15;
+    color: #fff8ed;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* NIEVE */
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall linear infinite;
+    opacity: .8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 15px;
+    position: relative;
+}
+
+.subtitle {
+    color: #d9c6a1;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 60px);
+    font-weight: normal;
+    color: #f7e7c6;
+    text-shadow: 0 0 20px #d8b47766;
+}
+
+/* ÁRBOL */
+
+.tree {
+    position: relative;
+    width: 260px;
+    height: 360px;
+    margin: 35px auto 15px;
+    filter: drop-shadow(0 0 18px #d9c6a122);
+}
+
+.star {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe6a1;
+    font-size: 43px;
+    z-index: 3;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px gold; }
+    to { text-shadow: 0 0 25px gold, 0 0 40px #ffcf70; }
+}
+
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #164c36;
+    filter: drop-shadow(0 0 5px #1b6041);
+}
+
+.l1 {
+    top: 42px;
+    border-left-width: 65px;
+    border-right-width: 65px;
+    border-bottom-width: 100px;
+}
+
+.l2 {
+    top: 95px;
+    border-left-width: 100px;
+    border-right-width: 100px;
+    border-bottom-width: 130px;
+}
+
+.l3 {
+    top: 160px;
+    border-left-width: 130px;
+    border-right-width: 130px;
+    border-bottom-width: 150px;
+}
+
+.trunk {
+    position: absolute;
+    width: 38px;
+    height: 55px;
+    background: #70452d;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ornament {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: 0 0 12px currentColor;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .6; }
+    to { opacity: 1; }
+}
+
+.gold { background: #f4d17a; color: #f4d17a; }
+.red { background: #b83940; color: #b83940; }
+.white { background: #fff3dc; color: #fff3dc; }
+
+.tree-message {
+    color: #c6b89f;
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 10px;
+    max-width: 340px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+.music-message {
+    margin-top: 13px;
+    font-size: 11px;
+    color: #e5c995;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    animation: musicGlow 2.5s infinite alternate;
+}
+
+@keyframes musicGlow {
+    from {
+        opacity: .65;
+        text-shadow: 0 0 3px #e5c995;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 12px #e5c995;
+    }
+}
+
+.scroll {
+    margin-top: 35px;
+    color: #d9c6a1;
+    font-size: 12px;
+    letter-spacing: 3px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(9px); }
+}
+
+/* REGALOS */
+
+.gifts-section {
+    padding: 80px 20px 100px;
+    text-align: center;
+    background: linear-gradient(#071a15, #102b21);
+}
+
+.gifts-section h2 {
+    font-size: 34px;
+    font-weight: normal;
+    color: #f4dfbd;
+}
+
+.description {
+    color: #c6b89f;
+    margin: 15px auto 40px;
+    font-size: 14px;
+    max-width: 350px;
+    line-height: 1.8;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 25px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.gift {
+    background: #173b2c;
+    border: 1px solid #c6a66b55;
+    border-radius: 12px;
+    padding: 25px 12px;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.gift:hover {
+    transform: translateY(-7px);
+    background: #20503a;
+}
+
+.gift::after {
+    content: "✦";
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    color: #f4dfbd;
+    opacity: .5;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: .2;
+        transform: scale(.7) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2) rotate(35deg);
+    }
+}
+
+.gift-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.gift p {
+    color: #e9d7b7;
+    font-size: 13px;
+}
+
+.gift button {
+    margin-top: 15px;
+    background: #c6a66b;
+    color: #17251d;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 18px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+/* CONTENIDO DE REGALOS */
+
+.reveal {
+    display: none;
+    max-width: 650px;
+    margin: 35px auto 0;
+    padding: 25px;
+    background: #173b2c;
+    border: 1px solid #c6a66b77;
+    border-radius: 15px;
+    animation: appear .6s ease;
+}
+
+.reveal.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal h3 {
+    color: #f4dfbd;
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.reveal p {
+    line-height: 1.9;
+    color: #e2d7c5;
+    font-size: 15px;
+    white-space: pre-line;
+}
+
+.photo {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 10px;
+    margin: 20px auto;
+    display: block;
+    border: 5px solid #e8d5b4;
+    box-shadow: 0 5px 20px #0005;
+}
+
+/* FINAL */
+
+.final {
+    text-align: center;
+    padding: 90px 25px;
+    background: #071a15;
+}
+
+.final h2 {
+    color: #f4dfbd;
+    font-weight: normal;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.final p {
+    max-width: 480px;
+    margin: auto;
+    line-height: 2;
+    color: #d9cbb6;
+    font-size: 16px;
+}
+
+.heart {
+    font-size: 35px;
+    margin: 25px;
+    animation: glow 2s infinite alternate;
+}
+
+footer {
+    color: #857e70;
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* LIBRITO DE RECUERDOS */
+
+.memories-book-section {
+    padding: 65px 18px 75px;
+    text-align: center;
+    background: linear-gradient(180deg,#102b21,#071a15);
+}
+
+.memories-book-section h2 {
+    color: #f4dfbd;
+    font-size: clamp(25px,5vw,34px);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.book-intro {
+    color: #c6b89f;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 330px;
+    margin: 0 auto 28px;
+}
+
+.book-stage {
+    width: min(90vw,520px);
+    height: 300px;
+    margin: 0 auto;
+    perspective: 1400px;
+    position: relative;
+}
+
+.memory-book {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 14px 18px #0007);
+}
+
+.book-pages {
+    position: absolute;
+    inset: 7px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f5e9d2;
+    border-radius: 4px 9px 9px 4px;
+    overflow: hidden;
+    box-shadow: 0 0 25px #e8d5b422;
+}
+
+.book-page {
+    padding: 15px 12px 25px;
+    color: #4b3829;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.book-page:first-child {
+    border-right: 1px solid #bba98d;
+    box-shadow: inset -8px 0 12px #6e543018;
+}
+
+.book-page h3 {
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 9px;
+    color: #76533b;
+}
+
+.book-media {
+    width: 100%;
+    height: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.book-media img,
+.book-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #e7dcc8;
+    border: 5px solid #fffaf0;
+    box-shadow: 0 3px 9px #59432b30;
+    border-radius: 2px;
+}
+
+.book-media video {
+    object-fit: contain;
+}
+
+.book-page p {
+    font-size: 10px;
+    line-height: 1.4;
+    color: #725e4b;
+    margin-top: 7px;
+}
+
+.book-page .page-number {
+    position: absolute;
+    bottom: 7px;
+    font-size: 9px;
+    color: #9b876d;
+}
+
+/* ANIMACIÓN DE CAMBIO DE PÁGINAS */
+
+.book-page.turning {
+    animation: pageChange .45s ease;
+}
+
+@keyframes pageChange {
+    0% {
+        opacity: .25;
+        transform: translateX(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* PORTADA DEL LIBRO */
+
+.book-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    transform-origin: left center;
+    transform: rotateY(0deg);
+    transition:
+        transform 1.15s cubic-bezier(.2,.7,.2,1),
+        box-shadow .4s ease;
+    backface-visibility: hidden;
+    background: linear-gradient(135deg,#24543d,#103321 70%,#0b2419);
+    border: 3px solid #c6a66b;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: inset 7px 0 12px #ffffff12,inset -5px 0 12px #0003;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    cursor: pointer;
+}
+
+.book-cover:before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #d8bd83;
+    border-radius: 2px 7px 7px 2px;
+    pointer-events: none;
+}
+
+.book-cover:hover {
+    box-shadow:
+        inset 7px 0 12px #ffffff12,
+        inset -5px 0 12px #0003,
+        0 0 25px #d9bd8055;
+}
+
+.cover-content {
+    text-align: center;
+    color: #f5e4c2;
+    position: relative;
+    z-index: 1;
+}
+
+.cover-icon {
+    font-size: 31px;
+    margin-bottom: 10px;
+}
+
+.cover-content h3 {
+    font-size: 23px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.cover-content p {
+    color: #ddc99f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.memory-book.is-open .book-cover {
+    transform: rotateY(-155deg);
+    pointer-events: none;
+}
+
+.book-hint {
+    color: #d9c6a1;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 18px 0 13px;
+}
+
+.book-controls {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.book-controls button {
+    border: 1px solid #c6a66b;
+    background: #c6a66b;
+    color: #17251d;
+    border-radius: 22px;
+    padding: 10px 17px;
+    font-family: Georgia,serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.book-controls button.secondary {
+    background: transparent;
+    color: #e9d7b7;
+}
+
+.book-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.book-controls button:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #0004;
+}
+
+/* CORAZONES FLOTANTES */
+
+.floating-heart {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    color: #e9a9ae;
+    font-size: 19px;
+    animation: heartFloat 1.8s ease-out forwards;
+    text-shadow: 0 0 10px #e9a9ae88;
+}
+
+@keyframes heartFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(.5) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.5) rotate(25deg);
+    }
+}
+
+/* CELULARES */
+
+@media(max-width:480px) {
+    .tree-message {
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .music-message {
+        font-size: 10px;
+    }
+
+    .gifts-section h2,
+    .final h2 {
+        line-height: 1.3;
+    }
+}
+
+@media(max-width:380px) {
+    .book-stage {
+        height: 245px;
+    }
+
+    .book-media {
+        height: 140px;
+    }
+
+    .book-page {
+        padding: 10px 7px 22px;
+    }
+
+    .book-page h3 {
+        font-size: 11px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA DE FONDO -->
+
+<audio id="musicaNavidad" autoplay loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no admite audio HTML5.
+</audio>
+
+<div id="snow-container"></div>
+
+<!-- PORTADA -->
+
+<section class="hero">
+
+    <p class="subtitle">RUTHSITA BONITA CUMPLEAÑOS · 2026</p>
+
+    <h1>Una Navidad, Año Nuevo Y Cumpleaños.<br>contigo ❤️</h1>
+
+    <div class="tree">
+
+        <div class="star">★</div>
+
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="layer l3"></div>
+
+        <div class="trunk"></div>
+
+        <span class="ornament gold" style="top:100px;left:115px"></span>
+        <span class="ornament red" style="top:145px;left:75px"></span>
+        <span class="ornament white" style="top:175px;left:155px"></span>
+        <span class="ornament gold" style="top:210px;left:110px"></span>
+        <span class="ornament red" style="top:250px;left:55px"></span>
+        <span class="ornament white" style="top:270px;left:185px"></span>
+        <span class="ornament gold" style="top:300px;left:125px"></span>
+        <span class="ornament red" style="top:125px;left:175px"></span>
+        <span class="ornament white" style="top:225px;left:200px"></span>
+
+    </div>
+
+    <div class="tree-message">
+        <p>Este pequeño lugar es solamente para ti. ♡</p>
+
+        <p class="music-message">
+            ✨ Da clic en cualquier parte para escuchar nuestra música navideña y ver corazonesss mi amor. 🎄
+        </p>
+    </div>
+
+    <div class="scroll">
+        DESLIZA HACIA ABAJO ↓
+    </div>
+
+</section>
+
+<!-- REGALOS -->
+
+<section class="gifts-section">
+
+    <h2>Hay algo para ti...</h2>
+
+    <p class="description">
+        Preparé algunos regalitos baby.
+        Cada uno guarda algo que quiero compartir contigo amoor.
+        Ábrelos todos¡¡¡¡. 💗
+    </p>
+
+    <div class="gifts">
+
+        <div class="gift">
+            <div class="gift-icon">🎁</div>
+            <p>Una felicitacion</p>
+            <button onclick="openGift(1)">Abrir regalo</button>
+        </div>
+
+        <div class="gift">
+            <div class="gift-icon">🎀</div>
+            <p>MENSAJITOS</p>
+            <button onclick="openGift(2)">Abrir regalo</button>
+        </div>
+
+        <div class="gift">
+            <div class="gift-icon">💌</div>
+            <p>TU GRAN NOVIECITO</p>
+            <button onclick="openGift(3)">Abrir regalo</button>
+        </div>
+
+        <div class="gift">
+            <div class="gift-icon">❤️</div>
+            <p>Mi favorito (tu)</p>
+            <button onclick="openGift(4)">Abrir regalo</button>
+        </div>
+
+    </div>
+
+    <div id="gift1" class="reveal">
+
+        <h3>Un recuerdo contigo</h3>
+
+        <img src="feliz.jpeg" class="photo" alt="Nuestro recuerdo">
+
+        <p>
+HOLAAAA AMOOOORRRR, OMGGGG, ¡UN AÑITO MÁS A TU VIDAAAA, MI PASTELITOOO! 💗 Qué bonito es poder celebrar un cumpleaños más a tu lado, corazón. No sabes lo feliz que me hace saber que seguimos compartiendo momentos, creciendo juntos y teniendo la oportunidad de vivir un añito más de tu vida juntitos.
+
+Sé que hemos pasado por MIIIIIL dificultades, que no todo ha sido fácil y que hemos tenido momentos complicados, pero quiero que tengas algo muy presente: no existe ninguna dificultad que sea motivo suficiente para hacerme dejar de elegirte, de amarte y de querer seguir construyendo algo tan bonito contigo. Porque, a pesar de todo, sigues siendo una de las cosas más lindas que tengo en mi vida. Eres mi personita especial, mi ternurita y alguien con quien quiero seguir compartiendo muchísimos momentos más.
+
+Deseo de todo corazón que este nuevo año de vida esté lleno de cosas preciosas, de sueños cumplidos, de sonrisas y de muchísima felicidad. Quiero estar a tu lado para celebrar tus logros, acompañarte en los días difíciles, verte crecer y recordarte siempre lo muchísimo que vales para mí.
+
+Y es que yo no quiero solamente celebrar este cumpleaños contigo, quiero celebrar MUCHÍSIMOS MÁS. Quiero que algún día miremos hacia atrás y nos demos cuenta de todo lo que hemos vivido, de cuánto hemos crecido y de que, a pesar de las dificultades, seguimos aquí, eligiéndonos y amándonos. ¡VAMOS POR MUCHÍSIMOS AÑOS MÁS, MI CORAZÓNNN! Que nuestra historia tenga tantos cumpleaños juntos que algún día podamos celebrarlos hasta estar viejitos. JAJAJA. 💗
+
+FELIZ CUMPLEAÑOS, MI VIDITAAAA. Nunca dudes de lo especial que eres para mí ni de las ganas que tengo de seguir compartiendo mi vida contigo. Te amo más de lo que a veces puedo expresar con palabras y espero poder demostrártelo cada día un poquito más.
+
+TE AMOOOOOOOO MUCHISISÍSIMO, MI PASTELITO HERMOSOOOO. ¡FELIZ VUELTA AL SOL, MI AMOR! 💗💗💗
+        </p>
+
+    </div>
+
+    <div id="gift2" class="reveal">
+
+        <h3>Nuestros lindos mensajes amor...</h3>
+
+        <img src="NAVIDAD.jpeg" class="photo" alt="MENSAJITOS">
+
+        <p>
+Que haria yo sin tus lindos mensajes amor, quiero siempre tenerlos y que vivamos pegados el uno del otro amor.
+        </p>
+
+    </div>
+
+    <div id="gift3" class="reveal">
+
+        <h3>Quiero decirte algo...</h3>
+
+        <img src="MARCO.jpeg" class="photo" alt="TU GRAN NOVIECITO">
+
+        <p>
+Tal vez no sea tan tan guapo amor pipipipi pero te agradezco el poner tus ojitos en mi, aun no puedo creer que una chica tan guapa me haya volteado a ver jaja, te ama mucho de mucho tu noviecito mi amoooor.
+        </p>
+
+    </div>
+
+    <div id="gift4" class="reveal">
+
+        <h3>Mi regalo favorito eres tú ❤️</h3>
+
+        <img src="album.jpeg" class="photo" alt="Nosotros">
+
+        <p>
+En verdad no sé cómo eres tan hermosa amoor, porque es como si hubieran juntado todo lo bonito del mundo en una sola persona Eres demasiado guapa, de esas veces que uno ve algo tan increíble que casi parece irreal. Me fascina tu cara, tu forma de ser, cada gesto tuyo y lo natural que es todo en ti para hacerme sonreír con solo verte. A veces me pregunto cómo es posible que seas tan guapa y que encima seas mía, y la verdad es que no tengo explicación, solo sé que te adoro y que cada día me gustas más amorcito bonitooooo.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div class="heart">♡</div>
+
+    <h2>Feliz Navidad, mi amorcito lindo</h2>
+
+    <p>
+        Ojalá pudiera envolver todos los momentos bonitos
+        que hemos vivido y ponerlos debajo de este árbol.
+
+        Gracias por ser parte de mi historia.
+        Deseo que vengan muchísimas Navidades más
+        llenas de recuerdos, risas y amor.
+
+        <br><br>
+
+        Con muchísimo cariño, para ti corazon de melocoton. 💗
+    </p>
+
+    <div class="heart">🎄</div>
+
+</section>
+
+<!-- LIBRITO DE RECUERDOS -->
+
+<section class="memories-book-section">
+
+    <h2>Nuestro pequeño álbum ♡</h2>
+
+    <p class="book-intro">
+        Un librito pequeñito con algunos de nuestros momentos favoritos Ábrelo Abrelooo amor.
+    </p>
+
+    <div class="book-stage">
+
+        <div class="memory-book" id="memoryBook">
+
+            <div class="book-pages">
+
+                <div class="book-page" id="leftBookPage">
+
+                    <h3>Nuestros momentos</h3>
+
+                    <div class="book-media" id="leftBookMedia"></div>
+
+                    <p id="leftBookCaption">
+                        Qué bonito coincidir contigo.
+                    </p>
+
+                    <span class="page-number" id="leftPageNumber">1</span>
+
+                </div>
+
+                <div class="book-page" id="rightBookPage">
+
+                    <h3>Mi persona favorita</h3>
+
+                    <div class="book-media" id="rightBookMedia"></div>
+
+                    <p id="rightBookCaption">
+                        De todos mis recuerdos, tú eres mi favorito.
+                    </p>
+
+                    <span class="page-number" id="rightPageNumber">2</span>
+
+                </div>
+
+            </div>
+
+            <div class="book-cover" id="bookCover">
+
+                <div class="cover-content">
+
+                    <div class="cover-icon">♡</div>
+
+                    <h3>Nuestra<br>historia</h3>
+
+                    <p>UN LIBRITO DE RECUERDOS</p>
+
+                    <div style="font-size:19px;margin-top:13px;">
+                        ✦
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="book-hint" id="bookHint">
+        TOCA EL LIBRO PARA ABRIRLO
+    </p>
+
+    <div class="book-controls">
+
+        <button type="button" id="toggleBook">
+            Abrir nuestro libro ♡
+        </button>
+
+        <button type="button" id="prevBookPage" class="secondary" disabled>
+            ← Anterior
+        </button>
+
+        <button type="button" id="nextBookPage" class="secondary" disabled>
+            Siguiente →
+        </button>
+
+        <button type="button" class="secondary" id="closeBook">
+            Cerrar libro
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    HECHO CON AMOR · CUMPLEAÑOS 2026
+</footer>
+
+<script>
+
+/* NIEVE ANIMADA */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    snow.style.opacity = Math.random();
+
+    document.getElementById("snow-container").appendChild(snow);
+
+    setTimeout(() => snow.remove(), 11000);
+
+}
+
+setInterval(createSnow, 180);
+
+
+/* ABRIR REGALOS */
+
+function openGift(number) {
+
+    const selected = document.getElementById("gift" + number);
+
+    selected.classList.toggle("active");
+
+    if (selected.classList.contains("active")) {
+
+        selected.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+}
+
+
+/* MUSICA DE FONDO */
+
+const musicaNavidad = document.getElementById("musicaNavidad");
+
+if (musicaNavidad) {
+
+    musicaNavidad.volume = 0.35;
+
+    const intentoReproduccion = musicaNavidad.play();
+
+    if (intentoReproduccion !== undefined) {
+
+        intentoReproduccion.catch(() => {
+            console.log("El navegador espera una interacción para reproducir la música.");
+        });
+
+    }
+
+    function iniciarMusicaAlPrimerToque() {
+
+        musicaNavidad.play().catch(() => {});
+
+        document.removeEventListener("pointerdown", iniciarMusicaAlPrimerToque);
+        document.removeEventListener("keydown", iniciarMusicaAlPrimerToque);
+
+    }
+
+    document.addEventListener("pointerdown", iniciarMusicaAlPrimerToque);
+    document.addEventListener("keydown", iniciarMusicaAlPrimerToque);
+
+}
+
+
+/* LIBRITO DE RECUERDOS */
+
+const memoryBook = document.getElementById("memoryBook");
+const bookCover = document.getElementById("bookCover");
+
+const toggleBook = document.getElementById("toggleBook");
+const closeBook = document.getElementById("closeBook");
+
+const prevBookPage = document.getElementById("prevBookPage");
+const nextBookPage = document.getElementById("nextBookPage");
+
+const bookHint = document.getElementById("bookHint");
+
+const leftBookPage = document.getElementById("leftBookPage");
+const rightBookPage = document.getElementById("rightBookPage");
+
+
+/* LISTA DE FOTOGRAFÍAS Y VIDEOS */
+
+const recuerdos = [
+
+    {
+        tipo: "foto",
+        archivo: "FOTO 6.jpg",
+        texto: "Qué bonito coincidir contigo amoooor."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "boda.jpg",
+        texto: "Un recuerdo que guardo con cariño (nuestra boda jaja)."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "JUNTO.jpg",
+        texto: "Ese dia no fue del todo lindo pastelito pipiip jaja."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "we.jpg",
+        texto: "Cita de besitos amoooor (tu me besaste primero)."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "FOTO 7.jpg",
+        texto: "Nosotros en pajaritos babyyy."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "FOTO 8.jpg",
+        texto: "Tu hace añitos amor (desde ahi ya eras mia :D)."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "FOTO 9.jpg",
+        texto: "Tu novio comiendo tunassss."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "kk.jpg",
+        texto: "Ese dia te acompañe a la U amoor."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "vv.jpg",
+        texto: "Citaaaa corazopooon.."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "ee.jpg",
+        texto: "Otro dia de besitos cielitoo."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "tit.jpg",
+        texto: "Aqui comenzo nuestra historia mi vidaaaa."
+    },
+
+    {
+        tipo: "video",
+        archivo: "otro.mp4",
+        texto: "Otro dia de besitos y donde me diste el primer besote pastelito JAJA."
+    },
+
+    {
+        tipo: "video",
+        archivo: "video.mp4",
+        texto: "Mas besitosssssss."
+    },
+
+    {
+        tipo: "video",
+        archivo: "xx.mp4",
+        texto: "Y mas besitossss jajaj."
+    },
+
+    {
+        tipo: "video",
+        archivo: "mm.mp4",
+        texto: "Ese dia se creo la sombrita amor jaja."
+    },
+
+    {
+        tipo: "video",
+        archivo: "gg.mp4",
+        texto: "Que guapa te veias amooor ahi estabamos en Unifest :D."
+    },
+
+    {
+        tipo: "video",
+        archivo: "dd.mp4",
+        texto: "Y el fin que sea con besitos princesitaaaa."
+    },
+
+    {
+        tipo: "foto",
+        archivo: "fin.jpeg",
+        texto: "Mi persona favorita."
+    }
+
+];
+
+
+/* CONFIGURACIÓN DE PÁGINAS */
+
+let paginaInicial = 0;
+
+const recuerdosPorVista = 2;
+
+
+/* MOSTRAR FOTO O VIDEO */
+
+function mostrarRecuerdo(contenedorId, textoId, numeroId, indice) {
+
+    const contenedor = document.getElementById(contenedorId);
+    const texto = document.getElementById(textoId);
+    const numero = document.getElementById(numeroId);
+
+    const recuerdo = recuerdos[indice];
+
+    contenedor.replaceChildren();
+
+    if (!recuerdo) {
+
+        texto.textContent = "";
+        numero.textContent = "";
+
+        return;
+
+    }
+
+    if (recuerdo.tipo === "video") {
+
+        const video = document.createElement("video");
+
+        video.src = recuerdo.archivo;
+        video.controls = true;
+        video.preload = "metadata";
+        video.playsInline = true;
+        video.muted = true;
+
+        video.setAttribute("aria-label", "Video de nuestros recuerdos");
+
+        contenedor.appendChild(video);
+
+    } else {
+
+        const foto = document.createElement("img");
+
+        foto.src = recuerdo.archivo;
+        foto.alt = "Recuerdo juntos";
+        foto.loading = "lazy";
+
+        contenedor.appendChild(foto);
+
+    }
+
+    texto.textContent = recuerdo.texto;
+    numero.textContent = String(indice + 1);
+
+}
+
+
+/* ACTUALIZAR LAS DOS PÁGINAS */
+
+function actualizarLibro() {
+
+    mostrarRecuerdo(
+        "leftBookMedia",
+        "leftBookCaption",
+        "leftPageNumber",
+        paginaInicial
+    );
+
+    mostrarRecuerdo(
+        "rightBookMedia",
+        "rightBookCaption",
+        "rightPageNumber",
+        paginaInicial + 1
+    );
+
+    leftBookPage.classList.remove("turning");
+    rightBookPage.classList.remove("turning");
+
+    void leftBookPage.offsetWidth;
+
+    leftBookPage.classList.add("turning");
+    rightBookPage.classList.add("turning");
+
+    prevBookPage.disabled = paginaInicial === 0;
+
+    nextBookPage.disabled =
+        paginaInicial + recuerdosPorVista >= recuerdos.length;
+
+    const totalVistas = Math.ceil(
+        recuerdos.length / recuerdosPorVista
+    );
+
+    const vistaActual =
+        Math.floor(paginaInicial / recuerdosPorVista) + 1;
+
+    bookHint.textContent =
+        "RECUERDOS " + vistaActual + " DE " + totalVistas + " ♡";
+
+}
+
+
+/* ABRIR LIBRO */
+
+function abrirLibro() {
+
+    memoryBook.classList.add("is-open");
+
+    toggleBook.textContent = "Libro abierto ♡";
+
+    actualizarLibro();
+
+}
+
+
+/* CERRAR LIBRO */
+
+function cerrarLibro() {
+
+    memoryBook.classList.remove("is-open");
+
+    paginaInicial = 0;
+
+    toggleBook.textContent = "Abrir nuestro libro ♡";
+
+    bookHint.textContent = "TOCA EL LIBRO PARA ABRIRLO";
+
+    prevBookPage.disabled = true;
+    nextBookPage.disabled = true;
+
+}
+
+
+/* EVENTOS DE LOS BOTONES */
+
+if (
+    memoryBook &&
+    bookCover &&
+    toggleBook &&
+    closeBook &&
+    prevBookPage &&
+    nextBookPage
+) {
+
+    toggleBook.addEventListener("click", abrirLibro);
+
+    bookCover.addEventListener("click", abrirLibro);
+
+    closeBook.addEventListener("click", cerrarLibro);
+
+    prevBookPage.addEventListener("click", () => {
+
+        if (paginaInicial >= recuerdosPorVista) {
+
+            paginaInicial -= recuerdosPorVista;
+
+            actualizarLibro();
+
+        }
+
+    });
+
+    nextBookPage.addEventListener("click", () => {
+
+        if (
+            paginaInicial + recuerdosPorVista <
+            recuerdos.length
+        ) {
+
+            paginaInicial += recuerdosPorVista;
+
+            actualizarLibro();
+
+        }
+
+    });
+
+    actualizarLibro();
+
+}
+
+
+/* CORAZONCITOS AL TOCAR LA PÁGINA */
+
+document.addEventListener("pointerdown", function(event) {
+
+    if (
+        event.target.closest("button") ||
+        event.target.closest("video") ||
+        event.target.closest(".book-cover")
+    ) {
+        return;
+    }
+
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+
+    const hearts = ["♡", "♥", "✧", "✨"];
+
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = event.clientX + "px";
+    heart.style.top = event.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 1900);
+
+});
+
+</script>
+
+</body>
+</html>
